@@ -1,0 +1,23 @@
+[Unit]
+Description=Dashcam Recording Service
+After=network.target graphical-session.target
+Wants=network.target
+
+[Service]
+Type=simple
+# Use your actual username instead of pi
+User=%i
+Group=%i
+WorkingDirectory=/home/%i/dashcam
+ExecStart=/usr/bin/python3 /home/%i/dashcam/dashcam_simple.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Environment variables
+Environment=DISPLAY=:0
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
